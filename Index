@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SREE DIGITAL — Preserve The Moment</title>
+<meta name="theme-color" content="#071525">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root{
+--bg:#071525;
+--panel:#0c2035;
+--blue:#4d94ed;
+--white:#f4f6fa;
+--muted:#91a2b7;
+--line:#263a50;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+.container{width:min(1180px,90%);margin:auto}
+
+/* HEADER */
+header{
+height:82px;display:flex;align-items:center;
+position:absolute;top:0;left:0;width:100%;z-index:10;
+border-bottom:1px solid #ffffff20;
+}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:19px;font-weight:800;letter-spacing:3px}
+.brand span{color:var(--blue)}
+.navlinks{display:flex;gap:32px;align-items:center}
+.navlinks a{font-size:12px;color:#d4dce7;transition:.3s}
+.navlinks a:hover{color:#75b2ff}
+.navbtn{border:1px solid #ffffff70;padding:12px 20px}
+.menu{display:none;background:none;border:0;color:white;font-size:26px}
+
+/* HERO */
+.hero{
+min-height:760px;position:relative;
+display:flex;align-items:center;overflow:hidden;
+background:
+linear-gradient(90deg,#071525 0%,#071525e8 40%,#07152530 100%),
+linear-gradient(0deg,#071525 0%,transparent 35%),
+url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1800') center/cover;
+}
+.hero-content{padding-top:90px;position:relative;z-index:1}
+.eyebrow{
+font-size:10px;letter-spacing:4px;color:#79b5ff;
+font-weight:700;margin-bottom:27px;
+}
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:clamp(54px,8vw,100px);
+font-weight:400;line-height:1.04;
+max-width:760px;letter-spacing:-2px;
+}
+.hero h1 em{color:#78b5ff;font-weight:400}
+.hero p{
+color:#c1ccdb;max-width:450px;
+font-size:14px;line-height:2;margin-top:25px;
+}
+.hero-actions{display:flex;gap:18px;margin-top:36px;flex-wrap:wrap}
+.primary{
+background:var(--blue);color:#06182b;
+padding:16px 25px;font-size:11px;
+font-weight:800;letter-spacing:1px;
+border:1px solid var(--blue);display:inline-block;
+transition:.3s;
+}
+.primary:hover{background:white;border-color:white}
+.secondary{
+padding:16px 25px;border:1px solid #ffffff80;
+font-size:11px;letter-spacing:1px;
+transition:.3s;
+}
+.secondary:hover{background:#ffffff15}
+.hero-bottom{
+position:absolute;bottom:35px;left:5%;right:5%;
+display:flex;justify-content:space-between;
+font-size:10px;letter-spacing:2px;color:#b4c4d7;
+}
+
+/* INTRO */
+.intro{padding:120px 0 100px}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.section-label{
+font-size:10px;color:var(--blue);
+letter-spacing:3px;font-weight:700;margin-bottom:25px;
+}
+.intro h2,.section-title{
+font-family:'Playfair Display',serif;
+font-size:clamp(38px,5vw,62px);font-weight:400;
+line-height:1.2;
+}
+.intro h2 em{color:#75b5ff}
+.intro-text{padding-top:50px}
+.intro-text p{
+font-size:14px;color:var(--muted);
+line-height:2;margin-bottom:20px;
+}
+.line{width:60px;height:1px;background:var(--blue);margin:25px 0}
+
+/* FEATURE */
+.feature{
+padding:80px 0;background:#0a1b2e;
+}
+.feature-head{
+display:flex;justify-content:space-between;
+align-items:end;margin-bottom:45px;gap:20px;
+}
+.feature-head p{font-size:12px;color:var(--muted);max-width:260px;line-height:1.8}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.service{
+padding:28px 20px 24px;
+border:1px solid var(--line);
+background:#0c2035;transition:.35s;
+min-height:210px;
+}
+.service:hover{
+border-color:var(--blue);transform:translateY(-5px);
+background:#102944;
+}
+.service .number{color:var(--blue);font-size:11px;letter-spacing:2px}
+.service h3{font-family:'Playfair Display',serif;font-size:23px;font-weight:400;margin:35px 0 12px}
+.service p{font-size:11px;line-height:1.8;color:var(--muted)}
+
+/* GALLERY */
+.gallery{padding:115px 0}
+.gallery-head{text-align:center;margin-bottom:50px}
+.gallery-head p{color:var(--muted);font-size:13px;margin-top:15px}
+.photos{
+display:grid;grid-template-columns:1.1fr .9fr .9fr;
+grid-template-rows:250px 250px;gap:13px;
+}
+.photo{position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.photo:hover img{transform:scale(1.07)}
+.photo:first-child{grid-row:span 2}
+.photo:last-child{grid-column:2 / 4}
+.photo:after{
+content:"";position:absolute;inset:50% 0 0;
+background:linear-gradient(transparent,#061525aa);
+pointer-events:none;
+}
+.photo span{
+position:absolute;bottom:18px;left:20px;
+z-index:2;font-family:'Playfair Display',serif;
+font-size:21px;
+}
+
+/* CATALOGUE */
+.catalogue{background:#f1f4f8;color:#10233a;padding:100px 0}
+.catalogue .section-label{color:#1766c0}
+.catalogue .section-title{color:#0a1d35}
+.catalogue-desc{font-size:13px;color:#66768a;margin-top:13px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:45px}
+.product{background:white;overflow:hidden}
+.product img{width:100%;height:240px;object-fit:cover}
+.product-info{padding:22px}
+.product-info h3{font-family:'Playfair Display',serif;font-size:23px;font-weight:500}
+.product-info p{font-size:12px;color:#728096;margin-top:9px;line-height:1.7}
+.product-info a{
+display:inline-block;margin-top:20px;color:#1766c0;
+font-size:11px;font-weight:800;letter-spacing:1px;
+}
+
+/* BOOKING */
+.booking{padding:110px 0}
+.booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+.booking-copy h2{
+font-family:'Playfair Display',serif;
+font-size:55px;font-weight:400;line-height:1.2;
+}
+.booking-copy h2 em{color:#72afff}
+.booking-copy p{font-size:13px;line-height:2;color:var(--muted);margin-top:22px}
+.phone{
+display:block;margin-top:35px;font-size:20px;
+color:#83baff;letter-spacing:1px;
+}
+form{border:1px solid var(--line);padding:35px;background:#0b1d30}
+form h3{font-family:'Playfair Display',serif;font-size:29px;font-weight:400;margin-bottom:8px}
+form>p{color:var(--muted);font-size:11px;margin-bottom:28px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:10px;color:#aabbd0;margin-bottom:9px;letter-spacing:1px}
+input,select,textarea{
+width:100%;padding:14px;
+background:#071525;color:white;
+border:1px solid #263a50;outline:none;font-size:12px;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+textarea{height:100px;resize:vertical}
+.submit{
+width:100%;padding:17px;margin-top:22px;
+background:var(--blue);border:0;color:#071525;
+font-size:11px;font-weight:800;letter-spacing:1px;cursor:pointer;
+}
+.submit:hover{background:white}
+.note{text-align:center;color:#8295aa;font-size:10px;margin-top:14px}
+
+/* CONTACT */
+.contact{
+background:#102b49;padding:90px 0;text-align:center;
+}
+.contact h2{
+font-family:'Playfair Display',serif;
+font-size:clamp(35px,5vw,55px);font-weight:400;
+}
+.contact p{color:#b3c7de;font-size:13px;margin-top:15px}
+.contact .primary{margin-top:28px}
+
+/* FOOTER */
+footer{padding:50px 0 20px}
+.footer-top{
+display:flex;justify-content:space-between;
+gap:30px;flex-wrap:wrap;padding-bottom:40px;
+}
+.footer-brand{font-weight:800;letter-spacing:3px;font-size:18px}
+.footer-brand span{color:var(--blue)}
+.footer-text{color:var(--muted);font-size:11px;margin-top:12px;line-height:2}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap}
+.footer-links a{font-size:11px;color:#b6c6d8}
+.copyright{
+border-top:1px solid var(--line);
+padding-top:20px;color:#71859c;font-size:10px;
+display:flex;justify-content:space-between;gap:15px;
+}
+
+@media(max-width:850px){
+.navlinks{
+display:none;position:absolute;top:82px;left:0;right:0;
+background:#071525;padding:30px 6%;
+flex-direction:column;align-items:flex-start;gap:23px;
+}
+.navlinks.open{display:flex}
+.menu{display:block}
+.hero{min-height:690px}
+.intro-grid,.booking-grid{grid-template-columns:1fr;gap:30px}
+.intro-text{padding-top:0}
+.services{grid-template-columns:1fr 1fr}
+}
+@media(max-width:550px){
+.container{width:88%}
+.hero{min-height:680px}
+.hero h1{font-size:57px}
+.hero-bottom{font-size:8px;letter-spacing:1px}
+.intro{padding:85px 0}
+.feature,.gallery,.booking{padding:80px 0}
+.feature-head{display:block}
+.feature-head p{margin-top:15px}
+.photos{grid-template-columns:1fr 1fr;grid-template-rows:210px 170px 170px}
+.photo:first-child{grid-row:span 2}
+.photo:last-child{grid-column:1 / 3}
+.services{gap:9px}
+.service{padding:20px 13px;min-height:190px}
+.service h3{font-size:20px}
+.products{grid-template-columns:1fr}
+.product img{height:230px}
+.fields{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+form{padding:23px 18px}
+.booking-copy h2{font-size:44px}
+.copyright{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container nav">
+<a href="#home" class="brand">SREE <span>DIGITAL.</span></a>
+<nav class="navlinks" id="links">
+<a href="#home">HOME</a>
+<a href="#services">SERVICES</a>
+<a href="#gallery">GALLERY</a>
+<a href="#sales">COLLECTION</a>
+<a href="#booking">BOOKING</a>
+<a href="#contact" class="navbtn">CONTACT ↗</a>
+</nav>
+<button class="menu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container hero-content">
+<div class="eyebrow">SREE DIGITAL &nbsp; / &nbsp; PHOTOGRAPHY STUDIO</div>
+<h1>Preserve<br>the <em>moment.</em></h1>
+<p>Some moments deserve more than a memory. Discover photography, printing and creative services designed to make every moment last.</p>
+<div class="hero-actions">
+<a class="primary" href="#booking">MAKE A BOOKING &nbsp; ↗</a>
+<a class="secondary" href="#gallery">EXPLORE OUR WORK</a>
+</div>
+</div>
+<div class="hero-bottom">
+<span>PHOTOGRAPHY &nbsp; / &nbsp; PRINTS</span>
+<span>YOUR MOMENTS. FOREVER.</span>
+</div>
+</section>
+
+<section class="intro">
+<div class="container intro-grid">
+<div>
+<div class="section-label">01 — OUR PHILOSOPHY</div>
+<h2>Memories fade.<br><em>Photographs remain.</em></h2>
+</div>
+<div class="intro-text">
+<p>Welcome to Sree Digital. A place where moments become memories and memories become something you can hold onto forever.</p>
+<p>Explore our photography, discover our services and connect with us to bring your next idea to life.</p>
+<div class="line"></div>
+<p>PHOTOGRAPHY &nbsp; · &nbsp; PRINTING &nbsp; · &nbsp; CREATIVE SERVICES</p>
+</div>
+</div>
+</section>
+
+<section class="feature" id="services">
+<div class="container">
+<div class="feature-head">
+<div>
+<div class="section-label">02 — WHAT WE DO</div>
+<h2 class="section-title">Our Services</h2>
+</div>
+<p>Discover our services and find the right option for your needs.</p>
+</div>
+<div class="services">
+<div class="service">
+<div class="number">01 / STUDIO</div>
+<h3>Photography</h3>
+<p>Portraits, special occasions and memorable moments.</p>
+</div>
+<div class="service">
+<div class="number">02 / IDENTITY</div>
+<h3>Passport Photos</h3>
+<p>Photo services for identification requirements.</p>
+</div>
+<div class="service">
+<div class="number">03 / PRINT</div>
+<h3>Photo Printing</h3>
+<p>Bring digital photographs into the real world.</p>
+</div>
+<div class="service">
+<div class="number">04 / DISPLAY</div>
+<h3>Photo Frames</h3>
+<p>Give your favourite memories a special place.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="gallery" id="gallery">
+<div class="container">
+<div class="gallery-head">
+<div class="section-label">03 — VISUAL STORIES</div>
+<h2 class="section-title">A world through our lens.</h2>
+<p>Sample photography gallery — actual studio work can be added later.</p>
+</div>
+<div class="photos">
+<div class="photo">
+<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800" alt="Portrait">
+<span>Portraits</span>
+</div>
+<div class="photo">
+<img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700" alt="Celebration">
+<span>Celebrations</span>
+</div>
+<div class="photo">
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700" alt="Landscape">
+<span>Nature</span>
+</div>
+<div class="photo">
+<img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1000" alt="Camera">
+<span>The art of photography</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="catalogue" id="sales">
+<div class="container">
+<div class="section-label">04 — OUR COLLECTION</div>
+<h2 class="section-title">Explore the collection.</h2>
+<p class="catalogue-desc">Sample catalogue. Products and prices will be confirmed by the shop owner.</p>
+<div class="products">
+<div class="product">
+<img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=800" alt="Photo prints">
+<div class="product-info">
+<h3>Photo Prints</h3>
+<p>Preserve your favourite memories with printed photographs.</p>
+<a href="#booking">ENQUIRE ABOUT THIS ↗</a>
+</div>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800" alt="Photo frame">
+<div class="product-info">
+<h3>Photo Frames</h3>
+<p>Display your treasured photographs beautifully.</p>
+<a href="#booking">ENQUIRE ABOUT THIS ↗</a>
+</div>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800" alt="Photography">
+<div class="product-info">
+<h3>Studio Services</h3>
+<p>Explore photography services for your special occasions.</p>
+<a href="#booking">ENQUIRE ABOUT THIS ↗</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="booking" id="booking">
+<div class="container booking-grid">
+<div class="booking-copy">
+<div class="section-label">05 — YOUR NEXT MOMENT</div>
+<h2>Let's make something <em>memorable.</em></h2>
+<p>Tell us what you are looking for. Send your enquiry directly to Sree Digital through WhatsApp.</p>
+<a class="phone" href="tel:9150144123">+91 91501 44123 ↗</a>
+</div>
+<form id="bookingForm">
+<h3>Make an Enquiry</h3>
+<p>Fill in the details below to get started.</p>
+<div class="fields">
+<div class="field">
+<label>YOUR NAME *</label>
+<input id="name" required placeholder="Full name">
+</div>
+<div class="field">
+<label>PHONE NUMBER *</label>
+<input id="phone" type="tel" required placeholder="Your phone">
+</div>
+<div class="field full">
+<label>SELECT SERVICE *</label>
+<select id="service" required>
+<option value="">Choose a service</option>
+<option>Photography</option>
+<option>Passport Photos</option>
+<option>Photo Printing</option>
+<option>Photo Frames</option>
+<option>Other Enquiry</option>
+</select>
+</div>
+<div class="field full">
+<label>PREFERRED DATE</label>
+<input type="date" id="date">
+</div>
+<div class="field full">
+<label>MESSAGE</label>
+<textarea id="message" placeholder="Tell us more about your requirements..."></textarea>
+</div>
+</div>
+<button class="submit" type="submit">SEND ENQUIRY ON WHATSAPP ↗</button>
+<div class="note">WhatsApp will open with your details ready to send.</div>
+</form>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div class="section-label">06 — SAY HELLO</div>
+<h2>Every great moment<br>starts with a conversation.</h2>
+<p>For bookings, product enquiries and more, get in touch.</p>
+<a class="primary" href="https://wa.me/919150144123">CONTACT SREE DIGITAL ↗</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-top">
+<div>
+<div class="footer-brand">SREE <span>DIGITAL.</span></div>
+<p class="footer-text">Preserve the moment.<br>Photography & creative services.</p>
+</div>
+<div class="footer-links">
+<a href="#home">HOME</a>
+<a href="#services">SERVICES</a>
+<a href="#gallery">GALLERY</a>
+<a href="#booking">BOOKING</a>
+<a href="#contact">CONTACT</a>
+</div>
+</div>
+<div class="copyright">
+<span>© 2026 SREE DIGITAL. ALL RIGHTS RESERVED.</span>
+<span>MADE WITH CARE.</span>
+</div>
+</div>
+</footer>
+
+<script>
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('name').value.trim();
+const phone=document.getElementById('phone').value.trim();
+const service=document.getElementById('service').value;
+const date=document.getElementById('date').value;
+const message=document.getElementById('message').value.trim();
+
+const msg=`Hello Sree Digital! I would like to make an enquiry.
+
+Name: ${name}
+Phone: ${phone}
+Service: ${service}
+Preferred date: ${date||'Not specified'}
+Message: ${message||'None'}`;
+
+window.open('https://wa.me/919150144123?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
+</body>
+</html>
